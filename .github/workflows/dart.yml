@@ -1,12 +1,10 @@
 name: Build Flutter APK
 
-On:
+on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
-Jobs:
+jobs:
   build:
     runs-on: ubuntu-latest
     steps:
@@ -28,3 +26,9 @@ Jobs:
 
       - name: Build APK
         run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: build/app/outputs/flutter-apk/app-release.apk
