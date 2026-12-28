@@ -1,0 +1,2 @@
+# Eden
+Assistant vocal ollama
